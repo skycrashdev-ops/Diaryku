@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diary Ku — buatan Mika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#CDEBFB;
+    --blue-deep:#8FD2EE;
+    --yellow:#FFF3C2;
+    --yellow-deep:#FFDE70;
+    --pink:#FFD6EA;
+    --pink-deep:#FF9FC8;
+    --cream:#FFFCF6;
+    --ink:#4A3B52;
+    --ink-soft:#8A7A91;
+    --card:#ffffff;
+    --shadow: 6px 6px 0 rgba(74,59,82,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, var(--blue) 0%, transparent 42%),
+      radial-gradient(circle at 90% 12%, var(--yellow) 0%, transparent 44%),
+      radial-gradient(circle at 50% 95%, var(--pink) 0%, transparent 48%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100%;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  h1,h2,h3{font-family:'Baloo 2',sans-serif;}
+  .script{font-family:'Pacifico',cursive;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;display:flex;flex-direction:column;}
+
+  /* ---------- HERO / BRAND ---------- */
+  .hero{text-align:center;padding:30px 24px 10px;}
+  .hero .script{font-size:42px;color:var(--pink-deep);line-height:1.1;margin:0;}
+  .hero .by{font-size:14px;color:var(--ink-soft);margin:6px 0 0;font-weight:700;}
+  .hero .by b{color:var(--blue-deep);font-size:15px;}
+
+  /* ---------- AUTH SCREENS ---------- */
+  .auth-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px 40px;}
+  .auth-card{background:var(--card);border-radius:26px;padding:26px 22px;box-shadow:var(--shadow);border:2px solid var(--blue-deep);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink);}
+  .field input,.field textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid #F0E8D8;background:#FFFEFB;font-family:'Nunito';font-size:15px;color:var(--ink);outline:none;transition:border-color .15s;}
+  .field input:focus,.field textarea:focus{border-color:var(--pink-deep);}
+  .pp-picker{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .pp-preview{width:64px;height:64px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue-deep);object-fit:cover;flex-shrink:0;overflow:hidden;}
+  .pp-btn{font-size:13px;font-weight:700;color:var(--ink);background:var(--pink);border:none;padding:9px 14px;border-radius:12px;cursor:pointer;}
+  .btn-main{width:100%;padding:13px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--blue-deep),var(--pink-deep));color:#fff;font-family:'Baloo 2';font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 0 rgba(74,59,82,0.12);}
+  .btn-main:active{transform:translateY(2px);box-shadow:0 4px 0 rgba(74,59,82,0.12);}
+  .btn-ghost{width:100%;padding:11px;border:2px solid var(--blue-deep);border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-family:'Baloo 2';cursor:pointer;margin-top:10px;}
+  .switch-auth{text-align:center;margin-top:16px;font-size:13.5px;color:var(--ink-soft);}
+  .switch-auth a{color:var(--blue-deep);font-weight:700;text-decoration:none;cursor:pointer;}
+  .err{color:#D6477A;font-size:13px;margin:-6px 0 12px;min-height:16px;}
+  .hidden{display:none !important;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;}
+  .topbar .me{display:flex;align-items:center;gap:10px;}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--blue);border:2px solid var(--pink-deep);}
+  .topbar h2{margin:0;font-size:18px;}
+  .logout{background:none;border:none;color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;}
+
+  /* ---------- SCREENS ---------- */
+  .screen{flex:1;display:flex;flex-direction:column;padding:0 16px 90px;overflow-y:auto;}
+  .section-title{font-size:19px;margin:14px 0 2px;}
+  .section-sub{font-size:13px;color:var(--ink-soft);margin:0 0 10px;}
+
+  /* New entry form */
+  .entry-form{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);border:2px solid var(--pink-deep);margin-bottom:16px;}
+  .entry-form textarea{min-height:70px;resize:vertical;}
+  .photo-row{display:flex;align-items:center;gap:12px;margin:10px 0;}
+  .photo-thumb-preview{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--yellow);border:2px solid var(--blue-deep);display:none;}
+  .photo-count{font-size:12px;color:var(--ink-soft);margin-bottom:8px;}
+  .photo-count.limit{color:#D6477A;font-weight:700;}
+
+  /* Diary entries */
+  .entry-card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--blue);margin-bottom:14px;}
+  .entry-card img{width:100%;max-height:260px;object-fit:cover;display:block;}
+  .entry-card .entry-body{padding:12px 14px;}
+  .entry-card .entry-date{font-size:11px;color:var(--ink-soft);font-weight:700;margin-bottom:4px;}
+  .entry-card .entry-text{font-size:14px;line-height:1.4;white-space:pre-wrap;}
+  .entry-del{float:right;background:none;border:none;color:var(--ink-soft);font-size:12px;cursor:pointer;}
+  .empty-note{font-size:13px;color:var(--ink-soft);background:#fff;border:2px dashed var(--blue-deep);padding:14px;border-radius:16px;text-align:center;}
+
+  /* Mika gallery */
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+  .gallery-grid figure{margin:0;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--yellow-deep);}
+  .gallery-grid img{width:100%;height:150px;object-fit:cover;display:block;}
+  .gallery-grid figcaption{font-size:11.5px;padding:7px 9px;color:var(--ink-soft);font-weight:600;}
+
+  /* Profile */
+  .profile-card{background:var(--card);border-radius:22px;padding:22px;text-align:center;box-shadow:var(--shadow);border:2px solid var(--blue-deep);margin-top:8px;}
+  .profile-card .avatar-big{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid var(--pink-deep);margin-bottom:10px;}
+  .profile-card h3{margin:4px 0 2px;}
+  .profile-card p{margin:0;color:var(--ink-soft);font-size:13.5px;}
+
+  /* Bottom nav */
+  .bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:2px solid var(--blue-deep);display:flex;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(74,59,82,0.06);}
+  .nav-btn{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;padding:4px;}
+  .nav-btn .ic{font-size:20px;}
+  .nav-btn.active{color:var(--pink-deep);}
+
+  .dev-credit{text-align:center;font-size:11px;color:var(--ink-soft);padding:14px 0 4px;}
+  .dev-credit b{color:var(--pink-deep);}
+  ::-webkit-scrollbar{width:0;height:0;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ AUTH: LOGIN ============ -->
+  <div id="screen-login" class="auth-wrap">
+    <div class="hero">
+      <p class="script">Diary Ku</p>
+      <p class="by">aplikasi ini punya developer <b>Mika</b></p>
+    </div>
+    <div class="auth-card">
+      <h2 style="margin:0 0 14px;font-size:20px;">Masuk</h2>
+      <div class="field"><label>Nama pengguna</label><input id="login-user" placeholder="nama kamu"></div>
+      <div class="field"><label>Password</label><input id="login-pass" type="password" placeholder="••••••••"></div>
+      <div class="err" id="login-err"></div>
+      <button class="btn-main" onclick="doLogin()">Masuk</button>
+      <div class="switch-auth">Belum punya akun? <a onclick="showScreen('signup')">Daftar di sini</a></div>
+    </div>
+  </div>
+
+  <!-- ============ AUTH: SIGNUP ============ -->
+  <div id="screen-signup" class="auth-wrap hidden">
+    <div class="hero">
+      <p class="script">Diary Ku</p>
+      <p class="by">aplikasi ini punya developer <b>Mika</b></p>
+    </div>
+    <div class="auth-card">
+      <h2 style="margin:0 0 14px;font-size:20px;">Buat akun</h2>
+      <div class="pp-picker">
+        <img id="signup-pp-preview" class="pp-preview" src="" alt="pp">
+        <button type="button" class="pp-btn" onclick="document.getElementById('signup-pp-file').click()">Pilih foto profil</button>
+        <input type="file" id="signup-pp-file" accept="image/*" class="hidden" onchange="previewPP(this,'signup-pp-preview')">
+      </div>
+      <div class="field"><label>Nama pengguna</label><input id="signup-user" placeholder="nama kamu"></div>
+      <div class="field"><label>Password</label><input id="signup-pass" type="password" placeholder="min. 4 karakter"></div>
+      <div class="err" id="signup-err"></div>
+      <button class="btn-main" onclick="doSignup()">Buat akun</button>
+      <div class="switch-auth">Sudah punya akun? <a onclick="showScreen('login')">Masuk</a></div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="screen-app" class="hidden" style="flex:1;display:flex;flex-direction:column;">
+    <div class="topbar">
+      <div class="me">
+        <img id="topbar-pp" class="avatar" src="" alt="pp">
+        <h2 id="topbar-name">Hai!</h2>
+      </div>
+      <button class="logout" onclick="doLogout()">Keluar</button>
+    </div>
+
+    <!-- DIARY TAB -->
+    <div id="tab-diary" class="screen">
+      <div class="hero" style="padding:4px 0 6px;">
+        <p class="script" style="font-size:30px;">Diary Ku</p>
+        <p class="by">punya developer <b>Mika</b></p>
+      </div>
+
+      <div class="entry-form">
+        <div class="field"><label>Tulis sesuatu hari ini</label><textarea id="entry-text" placeholder="hari ini aku..."></textarea></div>
+        <div class="photo-row">
+          <img id="entry-photo-preview" class="photo-thumb-preview" src="" alt="preview">
+          <button type="button" class="pp-btn" onclick="document.getElementById('entry-photo-file').click()">Tambah foto</button>
+          <input type="file" id="entry-photo-file" accept="image/*" class="hidden" onchange="previewEntryPhoto(this)">
+        </div>
+        <div class="photo-count" id="photo-count-label"></div>
+        <div class="err" id="entry-err"></div>
+        <button class="btn-main" onclick="addEntry()">Simpan ke diary</button>
+      </div>
+
+      <div id="entry-list"></div>
+    </div>
+
+    <!-- MIKA GALLERY TAB -->
+    <div id="tab-gallery" class="screen hidden">
+      <div class="section-title">Galeri Mika</div>
+      <p class="section-sub">foto-foto dari developer aplikasi ini ✨</p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tab-profile" class="screen hidden">
+      <div class="section-title">Profil</div>
+      <div class="profile-card">
+        <img id="profile-pp" class="avatar-big" src="" alt="pp">
+        <h3 id="profile-name">-</h3>
+        <p id="profile-count">0 foto diary tersimpan</p>
+        <div style="margin-top:14px;">
+          <button type="button" class="pp-btn" onclick="document.getElementById('profile-pp-file').click()">Ganti foto profil</button>
+          <input type="file" id="profile-pp-file" accept="image/*" class="hidden" onchange="changeProfilePP(this)">
+        </div>
+      </div>
+      <div class="dev-credit">Diary Ku v1.0 — dibuat dengan 💙💛💗 oleh <b>Mika</b></div>
+    </div>
+
+    <div class="bottomnav">
+      <button class="nav-btn active" id="nav-diary" onclick="switchTab('diary')"><span class="ic">📔</span>Diary</button>
+      <button class="nav-btn" id="nav-gallery" onclick="switchTab('gallery')"><span class="ic">🖼️</span>Galeri Mika</button>
+      <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="ic">🙂</span>Profil</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------------- DATA: Mika's showcase photos ---------------- */
+const MIKA_PHOTOS = [
+  {src:"img/251153.jpg", caption:"selfie strip 1"},
+  {src:"img/251152.jpg", caption:"di balik tetesan air"},
+  {src:"img/251151.jpg", caption:"bareng kucing gemas"},
+  {src:"img/251150.jpg", caption:"filter kumis lucu"},
+  {src:"img/251149.jpg", caption:"strip panah merah"},
+  {src:"img/251148.jpg", caption:"strip coretan hitam"},
+  {src:"img/251147.jpg", caption:"filter masker"},
+  {src:"img/251146.jpg", caption:"gaya diving biru"},
+  {src:"img/251145.jpg", caption:"kumis & kacamata"},
+  {src:"img/241041.jpg", caption:"filter masker 2"},
+  {src:"img/241040.jpg", caption:"gelembung biru"},
+];
+
+const MAX_PHOTOS = 20;
+let currentUser = null;
+let pendingEntryPhoto = null;
+
+function users(){ return JSON.parse(localStorage.getItem('dk_users')||'{}'); }
+function saveUsers(u){ localStorage.setItem('dk_users', JSON.stringify(u)); }
+function entriesKey(u){ return 'dk_entries_'+u; }
+function getEntries(){ return JSON.parse(localStorage.getItem(entriesKey(currentUser)) || '[]'); }
+function saveEntries(list){ localStorage.setItem(entriesKey(currentUser), JSON.stringify(list)); }
+function photoCount(list){ return list.filter(e=>e.photo).length; }
+
+/* ---------------- AUTH ---------------- */
+function showScreen(name){
+  document.getElementById('screen-login').classList.toggle('hidden', name!=='login');
+  document.getElementById('screen-signup').classList.toggle('hidden', name!=='signup');
+  document.getElementById('login-err').textContent='';
+  document.getElementById('signup-err').textContent='';
+}
+
+function previewPP(input, targetId){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { document.getElementById(targetId).src = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+function doSignup(){
+  const name = document.getElementById('signup-user').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const pp = document.getElementById('signup-pp-preview').src || '';
+  const err = document.getElementById('signup-err');
+  if(!name || !pass){ err.textContent = 'Isi nama dan password dulu ya.'; return; }
+  if(pass.length < 4){ err.textContent = 'Password minimal 4 karakter.'; return; }
+  const u = users();
+  if(u[name]){ err.textContent = 'Nama itu sudah dipakai.'; return; }
+  u[name] = { pass, pp };
+  saveUsers(u);
+  loginAs(name);
+}
+
+function doLogin(){
+  const name = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-err');
+  const u = users();
+  if(!u[name] || u[name].pass !== pass){ err.textContent = 'Nama atau password salah.'; return; }
+  loginAs(name);
+}
+
+function loginAs(name){
+  currentUser = name;
+  localStorage.setItem('dk_session', name);
+  enterApp();
+}
+
+function doLogout(){
+  currentUser = null;
+  localStorage.removeItem('dk_session');
+  document.getElementById('screen-app').classList.add('hidden');
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  showScreen('login');
+}
+
+function enterApp(){
+  const u = users()[currentUser];
+  document.getElementById('screen-login').classList.add('hidden');
+  document.getElementById('screen-signup').classList.add('hidden');
+  document.getElementById('screen-app').classList.remove('hidden');
+  document.getElementById('topbar-name').textContent = 'Hai, '+currentUser;
+  const ppSrc = u.pp || fallbackAvatar(currentUser);
+  document.getElementById('topbar-pp').src = ppSrc;
+  document.getElementById('profile-pp').src = ppSrc;
+  document.getElementById('profile-name').textContent = currentUser;
+  renderGallery();
+  renderEntries();
+  switchTab('diary');
+}
+
+function fallbackAvatar(name){
+  const c = document.createElement('canvas'); c.width=100;c.height=100;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFD6EA'; ctx.fillRect(0,0,100,100);
+  ctx.fillStyle = '#4A3B52'; ctx.font='bold 44px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText((name[0]||'?').toUpperCase(),50,54);
+  return c.toDataURL();
+}
+
+function changeProfilePP(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const u = users();
+    u[currentUser].pp = e.target.result;
+    saveUsers(u);
+    document.getElementById('profile-pp').src = e.target.result;
+    document.getElementById('topbar-pp').src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------------- NAV ---------------- */
+function switchTab(tab){
+  ['diary','gallery','profile'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hidden', t!==tab);
+    const el = document.getElementById('nav-'+t);
+    if(el) el.classList.toggle('active', t===tab);
+  });
+  if(tab==='profile'){
+    document.getElementById('profile-count').textContent = photoCount(getEntries())+' foto diary tersimpan (maks '+MAX_PHOTOS+')';
+  }
+}
+
+/* ---------------- MIKA GALLERY ---------------- */
+function renderGallery(){
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = MIKA_PHOTOS.map(p=>`
+    <figure>
+      <img src="${p.src}" alt="${p.caption}" loading="lazy">
+      <figcaption>${p.caption}</figcaption>
+    </figure>`).join('');
+}
+
+/* ---------------- DIARY ---------------- */
+function previewEntryPhoto(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    pendingEntryPhoto = e.target.result;
+    const prev = document.getElementById('entry-photo-preview');
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function updatePhotoCountLabel(){
+  const n = photoCount(getEntries());
+  const label = document.getElementById('photo-count-label');
+  label.textContent = n+' / '+MAX_PHOTOS+' foto diary terpakai';
+  label.classList.toggle('limit', n >= MAX_PHOTOS);
+}
+
+function addEntry(){
+  const textEl = document.getElementById('entry-text');
+  const text = textEl.value.trim();
+  const err = document.getElementById('entry-err');
+  err.textContent = '';
+  if(!text && !pendingEntryPhoto){ err.textContent = 'Tulis cerita atau tambahkan foto dulu ya.'; return; }
+  const list = getEntries();
+  if(pendingEntryPhoto && photoCount(list) >= MAX_PHOTOS){
+    err.textContent = 'Batas 20 foto sudah tercapai. Hapus foto lama dulu untuk menambah foto baru.';
+    return;
+  }
+  list.unshift({
+    text,
+    photo: pendingEntryPhoto,
+    date: new Date().toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'})
+  });
+  saveEntries(list);
+  textEl.value = '';
+  pendingEntryPhoto = null;
+  document.getElementById('entry-photo-preview').style.display = 'none';
+  document.getElementById('entry-photo-file').value = '';
+  renderEntries();
+}
+
+function deleteEntry(idx){
+  const list = getEntries();
+  list.splice(idx,1);
+  saveEntries(list);
+  renderEntries();
+}
+
+function renderEntries(){
+  const list = getEntries();
+  updatePhotoCountLabel();
+  const el = document.getElementById('entry-list');
+  if(list.length === 0){
+    el.innerHTML = '<div class="empty-note">Diary kamu masih kosong. Tulis cerita pertamamu di atas ✍️</div>';
+    return;
+  }
+  el.innerHTML = list.map((e,i)=>`
+    <div class="entry-card">
+      ${e.photo ? `<img src="${e.photo}" alt="foto diary">` : ''}
+      <div class="entry-body">
+        <button class="entry-del" onclick="deleteEntry(${i})">hapus</button>
+        <div class="entry-date">${e.date}</div>
+        <div class="entry-text">${escapeHtml(e.text)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------------- INIT ---------------- */
+(function init(){
+  const session = localStorage.getItem('dk_session');
+  if(session && users()[session]){
+    currentUser = session;
+    enterApp();
+  } else {
+    showScreen('login');
+  }
+})();
+</script>
+</body>
+</html>
